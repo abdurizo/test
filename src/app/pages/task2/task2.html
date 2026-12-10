@@ -1,0 +1,41 @@
+<form [formGroup]="form" (ngSubmit)="sudmitStudentForm()" class="ml-[10px]">
+    <input type="text" formControlName="name" class="block border mb-[5px] p-[5px]" placeholder="Student name">
+    @if (form.controls.name.hasError('required')) {
+    <p class="mb-[10px]">Isim kiriting</p>
+    }
+    <input type="text" formControlName="secondName" class="block border mb-[10px] p-[5px]"
+        placeholder="Student secondname">
+    @if (form.controls.secondName.hasError('required')) {
+    <p class="mb-[10px]">Familiya kiriting</p>
+    }
+    <select formControlName="class" class="block border mb-[5px] p-[5px]">
+        <option value="1">1 sinif</option>
+        <option value="2">2 sinif</option>
+        <option value="3">3 sinif</option>
+        <option value="4">4 sinif</option>
+        <option value="5">5 sinif</option>
+    </select>
+    @if(form.controls.class.hasError('required')){
+    <p>sinif tablang</p>
+    }
+
+    <input type="tel" formControlName="tel" class="block border mb-[5px] p-[5px]" placeholder="Student tel">
+    @if(form.controls.tel.hasError('pattern')){
+    <p class="mb-[10px]">Tel kiriting</p>
+    }
+
+    <div class="" formArrayName="subjects">
+        @for (control of subjects.controls; track $index; let i = $index) {
+        <p>
+            <label for="">
+                <input type="checkbox" [formControlName]="i">
+                {{subjectArr[i]}}
+            </label>
+        </p>
+        }
+    </div>
+
+
+    <textarea formControlName="comment" class="block border mb-[10px] p-[5px]" placeholder="Izoh"></textarea>
+    <button class="border px-[15px] py-[5px] cursor-pointer">Send</button>
+</form>
